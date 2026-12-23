@@ -1,0 +1,55 @@
+# Unity generated folders
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Mm]emoryCaches/
+[Uu]serSettings/
+
+# Build folder: ignore generic builds but keep WebGL
+[Bb]uild/
+!Build/
+Build/*
+!Build/WebGL/
+!Build/WebGL/**/*
+[Bb]uilds/
+
+# Visual Studio / Rider / MonoDevelop generated files
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Unity3D generated temp meta files
+*.pidb.meta
+*.pdb.meta
+*.mdb.meta
+
+# Unity3D crash reports
+sysinfo.txt
+
+# Generic build artifacts
+*.apk
+*.unitypackage
+
+# Crashlytics
+crashlytics.build
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
