@@ -66,6 +66,29 @@ Unused provided assets (kept for reference): `Yes_No_Btn.png`, `slot_machine_Mid
 
 Open the project in Unity 6000.6+, open `Assets/Scenes/Main.unity`, press Play.
 
+## Thought process
+
+- **RNG first:** outcomes are decided up front — one uniform `Random.Range` per reel in
+  `SlotMachineController.TrySpin` (no fixed seed anywhere) — then each reel animates to its
+  predetermined target. Animation can never change the result, and all four symbols are
+  equally likely (expected win rate 1/16 per spin at uniform odds).
+- **Event-driven UI:** the controller owns game state and fires events
+  (`OnBalanceChanged`, `OnSpinResult`, `OnOutOfFunds`); HUD, popup, and sounds only
+  subscribe. Components validate their serialized references in `Awake` and log a clear
+  error instead of throwing `NullReferenceException` when miswired.
+- **Sorting over Z:** all sprites sit at Z = 0; depth is expressed with Sorting Layers
+  (`Background → Machine → Reels → Symbols → Foreground`) so draw order is deterministic
+  regardless of hierarchy order.
+- **Procedural audio:** no audio assets were provided, so clicks/thocks/jingles are
+  synthesized with `AudioClip.Create` — zero repository bloat, tunable in code.
+- **Reel spin tradeoff:** an early continuous sliding-strip version was reverted because
+  symbols visibly popped outside the reel windows (no masking in the cabinet art). The
+  shipped tick-cycle spin (decelerating 0.05s→0.30s) keeps symbols inside the windows at
+  every frame, with stop-pop, win pulse, and anticipation providing the feel instead.
+- **Input:** New Input System only (`Mouse.current` hit-test via `Physics2D.OverlapPoint`,
+  `Keyboard.current` Space). Legacy `UnityEngine.Input` throws in this project
+  configuration and is not used anywhere.
+
 ## WebGL build
 
 A non-development WebGL build is included in `Build/WebGL/` (built with Unity
