@@ -53,3 +53,6 @@ crashlytics.build
 .Trashes
 ehthumbs.db
 Thumbs.db
+
+# itch.io upload artifact (rebuilt from Build/WebGL)
+itch-slot-machine.zip
