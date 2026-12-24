@@ -37,6 +37,12 @@ namespace SlotMachine
 
         private void Awake()
         {
+            if (reels.Length != 3 || Array.Exists(reels, r => r == null))
+            {
+                Debug.LogError($"{name}: SlotMachineController requires exactly 3 reels.", this);
+                enabled = false;
+                return;
+            }
             Balance = startingBalance;
             foreach (Reel reel in reels)
                 reel.OnStopped += HandleReelStopped;

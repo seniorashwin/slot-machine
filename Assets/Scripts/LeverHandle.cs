@@ -20,13 +20,15 @@ namespace SlotMachine
 
         private bool _isPulling;
         private Collider2D _collider;
+        private Camera _camera;
 
         private void Awake()
         {
             _collider = GetComponent<Collider2D>();
-            if (controller == null || leverUp == null || leverDown == null || _collider == null)
+            _camera = Camera.main;
+            if (controller == null || leverUp == null || leverDown == null || _collider == null || _camera == null)
             {
-                Debug.LogError($"{name}: LeverHandle is not wired correctly (controller, leverUp, leverDown, Collider2D required).", this);
+                Debug.LogError($"{name}: LeverHandle is not wired correctly (controller, leverUp, leverDown, Collider2D, Main Camera required).", this);
                 enabled = false;
             }
         }
@@ -42,7 +44,7 @@ namespace SlotMachine
             }
 
             if (Mouse.current == null || !Mouse.current.leftButton.wasPressedThisFrame) return;
-            Vector3 worldPoint = Camera.main.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            Vector3 worldPoint = _camera.ScreenToWorldPoint(Mouse.current.position.ReadValue());
             if (Physics2D.OverlapPoint(worldPoint) == _collider) TryPull();
         }
 

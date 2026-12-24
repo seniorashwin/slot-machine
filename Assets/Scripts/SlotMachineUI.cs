@@ -36,6 +36,7 @@ namespace SlotMachine
 
         private void OnDestroy()
         {
+            if (controller == null) return;
             controller.OnBalanceChanged -= HandleBalanceChanged;
             controller.OnSpinResult -= HandleSpinResult;
             controller.OnOutOfFunds -= HandleOutOfFunds;

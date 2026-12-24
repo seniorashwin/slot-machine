@@ -66,6 +66,7 @@ namespace SlotMachine
         /// <summary>Start/stop the winning-symbol pulse on the center slot (scale oscillation).</summary>
         public void SetPulse(bool on)
         {
+            if (visibleSlots.Length < 2 || visibleSlots[1] == null || visibleSlots[1].sprite == null) return;
             if (on)
             {
                 if (_pulseRoutine == null) _pulseRoutine = StartCoroutine(PulseRoutine());

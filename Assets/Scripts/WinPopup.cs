@@ -39,6 +39,7 @@ namespace SlotMachine
         /// <summary>Close button target: hides the popup immediately.</summary>
         public void HidePopup()
         {
+            if (popupRoot == null) return;
             if (_hideRoutine != null) StopCoroutine(_hideRoutine);
             if (_showRoutine != null) StopCoroutine(_showRoutine);
             popupRoot.transform.localScale = Vector3.one;
