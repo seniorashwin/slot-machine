@@ -65,3 +65,21 @@ Unused provided assets (kept for reference): `Yes_No_Btn.png`, `slot_machine_Mid
 ## Running
 
 Open the project in Unity 6000.6+, open `Assets/Scenes/Main.unity`, press Play.
+
+## WebGL build
+
+A non-development WebGL build is included in `Build/WebGL/` (built with Unity
+6000.6.0f1, compression **Disabled** — plain `.wasm`/`.data` files, so it runs
+on any static host without Brotli/Gzip server headers).
+
+Serve it over HTTP (opening `index.html` via `file://` won't work):
+
+```bash
+cd Build/WebGL
+python3 -m http.server 8000
+# then open http://localhost:8000/
+```
+
+Rebuild: open the project in Unity 6000.6.0f1, set
+**Player Settings → WebGL → Publishing Settings → Compression Format: Disabled**,
+then **File → Build Settings → WebGL → Build** with output `Build/WebGL/`.
