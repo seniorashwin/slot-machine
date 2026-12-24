@@ -1,0 +1,67 @@
+# Jackpot — Slot Machine (Unity)
+
+A playable 3-reel slot machine built for the Unity slot-machine assignment:
+win by matching the same symbol on all three reels, with staggered spinning
+reels, anticipation, a win popup, procedural sound effects, and adjustable bets.
+
+## How to play
+
+- **Pull the lever** — click the lever ball on the right of the machine, or press **Space**.
+- **Change bet** — click the ◀ ▶ buttons (top-right) to cycle the bet: **10 → 50 → 100**.
+- **Win** — all three reels stop on the same symbol. Payout = bet × symbol multiplier:
+
+  | Symbol   | Multiplier |
+  |----------|------------|
+  | Cherry   | ×5         |
+  | Bell     | ×10        |
+  | Bar      | ×20        |
+  | Seven    | ×50        |
+
+- You start with **1000 coins**. If your balance can't cover the bet, it's automatically reset to 1000.
+- If the first two reels match, the third reel spins longer (anticipation).
+- On a win, a popup shows the payout and auto-hides after 2.5s (or click ✕ to close).
+
+## Features (vs assignment requirements)
+
+- ✅ **Winning logic** — all 3 reels equal pays out (`SlotMachineController`).
+- ✅ **Smooth reel animation** — staggered left-to-right stops, decelerating symbol cycle, landed-symbol "pop", win pulse; lever pull animation.
+- ✅ **Clean symbol display** — symbols normalized to equal display height (BAR included), aligned to the payline in every reel window.
+- ✅ **Randomized outcomes** — one independent uniform `Random.Range` pick per reel at spin start; reels stop exactly on the picked targets.
+- ✅ **Payouts** — defined per-symbol multipliers (`SlotSymbol.GetPayoutMultiplier`).
+- ✅ **Bonus feature** — win popup with celebration pulse + procedural sound effects.
+
+## Technical notes
+
+- **Engine:** Unity 6000.6, Universal Render Pipeline (2D), New Input System only.
+- **Scene:** `Assets/Scenes/Main.unity` — orthographic camera (size 5), world-space sprites sorted by Sorting Layers (`Background → Machine → Reels → Symbols → Foreground`, all Z = 0), Canvas UI (Screen Space – Overlay) for HUD/buttons/popup.
+- **Sound:** generated in code (`SlotMachineSounds`) — lever click, reel-stop thock, win arpeggio via `AudioClip.Create`; no audio files required.
+- **Code:** 8 scripts in `Assets/Scripts/`, namespace `SlotMachine`, event-driven (`OnBalanceChanged`, `OnSpinResult`, `OnOutOfFunds`, `Reel.OnStopped`), null-guards with clear Console errors if scene wiring is missing.
+
+| Script | Responsibility |
+|---|---|
+| `SlotSymbol.cs` | Symbol enum (Cherry/Bell/Bar/Seven) + payout multipliers |
+| `SlotMachineController.cs` | Balance/bet, RNG outcomes, staggered spins, anticipation, win evaluation |
+| `Reel.cs` | One reel: decelerating spin cycle, stop pop, win pulse, height normalization |
+| `LeverHandle.cs` | Lever click (mouse hit-test) / Space pull via New Input System (`Physics2D.OverlapPoint`) |
+| `BetSelector.cs` | Cycles bet 10/50/100 (blocked mid-spin), mirrors bet text |
+| `SlotMachineUI.cs` | Balance/bet/message HUD text, result-colored messages |
+| `WinPopup.cs` | Win popup: scale-in animation, auto-hide, ✕ close target |
+| `SlotMachineSounds.cs` | Procedural click/thock/win sounds |
+
+## Project structure
+
+```
+Assets/
+  Scenes/Main.unity        Gameplay scene
+  Scripts/                 All game code (8 scripts above)
+  Slot Machine/            Provided art assets (machine, symbols, buttons, popup, background)
+  Prefabs/ Materials/ Sprites/ UI/   Reserved by convention (currently empty)
+```
+
+Unused provided assets (kept for reference): `Yes_No_Btn.png`, `slot_machine_Middle_box.png`,
+`slot-machine1.png` (duplicate of `slot-machine4.png`), and the reference frame `4tXlXs.gif`
+(Unity does not animate GIFs; game art was rebuilt from the PNGs).
+
+## Running
+
+Open the project in Unity 6000.6+, open `Assets/Scenes/Main.unity`, press Play.
